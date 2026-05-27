@@ -1,19 +1,13 @@
 {
   "expo": {
-    "name": "ReminderNotifier Example",
-    "slug": "react-native-reminder-notifier-example",
+    "name": "example",
+    "slug": "example",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "remindernotifier.example"
+      "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
@@ -22,7 +16,8 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "package": "remindernotifier.example"
+      "predictiveBackGestureEnabled": false,
+      "package": "com.wcvignesh.example"
     },
     "web": {
       "favicon": "./assets/favicon.png"
