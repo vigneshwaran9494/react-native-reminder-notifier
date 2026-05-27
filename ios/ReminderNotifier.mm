@@ -9,6 +9,7 @@
          triggerAtMillis:(double)triggerAtMillis
                soundName:(NSString *)soundName
                loopSound:(BOOL)loopSound
+              snoozeTime:(double)snoozeTime
                  resolve:(RCTPromiseResolveBlock)resolve
                   reject:(RCTPromiseRejectBlock)reject
 {
@@ -52,6 +53,7 @@
             description:(NSString *)description
               soundName:(NSString *)soundName
               loopSound:(BOOL)loopSound
+             snoozeTime:(double)snoozeTime
                 resolve:(RCTPromiseResolveBlock)resolve
                  reject:(RCTPromiseRejectBlock)reject
 {
@@ -62,6 +64,7 @@
          triggerAtMillis:([[NSDate date] timeIntervalSince1970] * 1000.0) + 1000.0
                soundName:soundName
                loopSound:loopSound
+              snoozeTime:snoozeTime
                  resolve:resolve
                   reject:reject];
 }

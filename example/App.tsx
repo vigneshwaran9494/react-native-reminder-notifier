@@ -48,10 +48,11 @@ export default function App() {
     try {
       await requestNotificationPermission();
       await showReminderNow(
-        'Wake up call',
-        'This full-screen reminder is coming from the local library.',
+        'Good Morning!',
+        'Report Checking\n\nTime to check your reminder.',
         null,
-        true
+        true,
+        10
       );
       setStatus('Showing full-screen alert');
     } catch (error) {
@@ -64,11 +65,12 @@ export default function App() {
       await requestNotificationPermission();
       await scheduleReminder({
         id: 'expo-example-wake-up-call',
-        title: 'Wake up call',
-        description: 'This scheduled alert should fire in 10 seconds.',
+        title: 'Good Morning!',
+        description: 'Report Checking\n\nThis scheduled alert should fire now.',
         date: Date.now() + 10_000,
-        soundName: "funny_alarm",
+        soundName: 'funny_alarm',
         loopSound: true,
+        snoozeTime: 10,
       });
       setStatus('Scheduled for 10 seconds from now');
     } catch (error) {

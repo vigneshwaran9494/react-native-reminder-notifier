@@ -7,14 +7,16 @@ export interface Spec extends TurboModule {
     description: string,
     triggerAtMillis: number,
     soundName: string | null,
-    loopSound: boolean
+    loopSound: boolean,
+    snoozeTime: number
   ): Promise<void>;
 
   showReminderNow(
     title: string,
     description: string,
     soundName: string | null,
-    loopSound: boolean
+    loopSound: boolean,
+    snoozeTime: number
   ): Promise<void>;
 
   cancelReminder(id: string): Promise<void>;

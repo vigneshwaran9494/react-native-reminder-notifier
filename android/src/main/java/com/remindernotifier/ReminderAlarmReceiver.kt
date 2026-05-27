@@ -15,7 +15,10 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
       intent.getStringExtra(ReminderLauncher.EXTRA_TITLE).orEmpty(),
       intent.getStringExtra(ReminderLauncher.EXTRA_DESCRIPTION).orEmpty(),
       intent.getStringExtra(ReminderLauncher.EXTRA_SOUND_NAME),
-      intent.getBooleanExtra(ReminderLauncher.EXTRA_LOOP_SOUND, true)
+      intent.getBooleanExtra(ReminderLauncher.EXTRA_LOOP_SOUND, true),
+      intent.getIntExtra(ReminderLauncher.EXTRA_SNOOZE_TIME, 10),
+      intent.getStringExtra(ReminderLauncher.EXTRA_REMINDER_ID)
+        ?: "reminder-notifier-${System.currentTimeMillis()}"
     )
   }
 

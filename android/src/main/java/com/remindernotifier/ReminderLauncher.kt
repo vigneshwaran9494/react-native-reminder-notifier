@@ -14,6 +14,8 @@ internal object ReminderLauncher {
   const val EXTRA_DESCRIPTION = "com.remindernotifier.extra.DESCRIPTION"
   const val EXTRA_SOUND_NAME = "com.remindernotifier.extra.SOUND_NAME"
   const val EXTRA_LOOP_SOUND = "com.remindernotifier.extra.LOOP_SOUND"
+  const val EXTRA_SNOOZE_TIME = "com.remindernotifier.extra.SNOOZE_TIME"
+  const val EXTRA_REMINDER_ID = "com.remindernotifier.extra.REMINDER_ID"
 
   private const val CHANNEL_ID = "reminder_notifier_full_screen"
   private const val CHANNEL_NAME = "Reminder alerts"
@@ -24,12 +26,15 @@ internal object ReminderLauncher {
     title: String,
     description: String,
     soundName: String?,
-    loopSound: Boolean
+    loopSound: Boolean,
+    snoozeTime: Int,
+    reminderId: String = "reminder-notifier-now-${System.currentTimeMillis()}"
   ) {
     val appContext = context.applicationContext
     wakeDevice(appContext)
 
-    val activityIntent = buildActivityIntent(appContext, title, description, soundName, loopSound)
+    val activityIntent =
+      buildActivityIntent(appContext, title, description, soundName, loopSound, snoozeTime, reminderId)
     val fullScreenIntent = PendingIntent.getActivity(
       appContext,
       System.currentTimeMillis().toInt(),
@@ -89,7 +94,9 @@ internal object ReminderLauncher {
     title: String,
     description: String,
     soundName: String?,
-    loopSound: Boolean
+    loopSound: Boolean,
+    snoozeTime: Int,
+    reminderId: String
   ): Intent {
     return Intent(context, ReminderAlertActivity::class.java).apply {
       addFlags(
@@ -101,6 +108,8 @@ internal object ReminderLauncher {
       putExtra(EXTRA_DESCRIPTION, description)
       putExtra(EXTRA_SOUND_NAME, soundName)
       putExtra(EXTRA_LOOP_SOUND, loopSound)
+      putExtra(EXTRA_SNOOZE_TIME, snoozeTime)
+      putExtra(EXTRA_REMINDER_ID, reminderId)
     }
   }
 

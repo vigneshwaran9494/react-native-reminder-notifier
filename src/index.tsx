@@ -8,6 +8,7 @@ export type ReminderOptions = {
   date: Date | number;
   soundName?: string | null;
   loopSound?: boolean;
+  snoozeTime?: number;
 };
 
 function toMillis(date: Date | number): number {
@@ -21,6 +22,7 @@ export async function scheduleReminder({
   date,
   soundName = null,
   loopSound = true,
+  snoozeTime = 10,
 }: ReminderOptions): Promise<void> {
   const triggerAtMillis = toMillis(date);
 
@@ -36,7 +38,8 @@ export async function scheduleReminder({
     description,
     triggerAtMillis,
     soundName,
-    loopSound
+    loopSound,
+    snoozeTime
   );
 }
 
@@ -44,13 +47,15 @@ export async function showReminderNow(
   title: string,
   description: string,
   soundName: string | null = null,
-  loopSound = true
+  loopSound = true,
+  snoozeTime = 10
 ): Promise<void> {
   await ReminderNotifier.showReminderNow(
     title,
     description,
     soundName,
-    loopSound
+    loopSound,
+    snoozeTime
   );
 }
 

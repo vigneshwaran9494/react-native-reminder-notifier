@@ -21,13 +21,15 @@ class ReminderNotifierModule(reactContext: ReactApplicationContext) :
     triggerAtMillis: Double,
     soundName: String?,
     loopSound: Boolean,
+    snoozeTime: Double,
     promise: Promise
   ) {
     try {
       val context = reactApplicationContext
       val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
       val triggerAt = triggerAtMillis.toLong()
-      val pendingIntent = buildAlarmPendingIntent(context, id, title, description, soundName, loopSound)
+      val pendingIntent =
+        buildAlarmPendingIntent(context, id, title, description, soundName, loopSound, snoozeTime.toInt())
 
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
         alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
@@ -48,10 +50,18 @@ class ReminderNotifierModule(reactContext: ReactApplicationContext) :
     description: String,
     soundName: String?,
     loopSound: Boolean,
+    snoozeTime: Double,
     promise: Promise
   ) {
     try {
-      ReminderLauncher.show(reactApplicationContext, title, description, soundName, loopSound)
+      ReminderLauncher.show(
+        reactApplicationContext,
+        title,
+        description,
+        soundName,
+        loopSound,
+        snoozeTime.toInt()
+      )
       promise.resolve(null)
     } catch (throwable: Throwable) {
       promise.reject("reminder_notifier_show_failed", throwable)
@@ -62,7 +72,7 @@ class ReminderNotifierModule(reactContext: ReactApplicationContext) :
     try {
       val context = reactApplicationContext
       val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-      alarmManager.cancel(buildAlarmPendingIntent(context, id, "", "", null, true))
+      alarmManager.cancel(buildAlarmPendingIntent(context, id, "", "", null, true, 10))
       promise.resolve(null)
     } catch (throwable: Throwable) {
       promise.reject("reminder_notifier_cancel_failed", throwable)
@@ -122,7 +132,8 @@ class ReminderNotifierModule(reactContext: ReactApplicationContext) :
     title: String,
     description: String,
     soundName: String?,
-    loopSound: Boolean
+    loopSound: Boolean,
+    snoozeTime: Int
   ): PendingIntent {
     val intent = Intent(context, ReminderAlarmReceiver::class.java).apply {
       action = ReminderAlarmReceiver.ACTION_SHOW_REMINDER
@@ -130,6 +141,8 @@ class ReminderNotifierModule(reactContext: ReactApplicationContext) :
       putExtra(ReminderLauncher.EXTRA_DESCRIPTION, description)
       putExtra(ReminderLauncher.EXTRA_SOUND_NAME, soundName)
       putExtra(ReminderLauncher.EXTRA_LOOP_SOUND, loopSound)
+      putExtra(ReminderLauncher.EXTRA_SNOOZE_TIME, snoozeTime)
+      putExtra(ReminderLauncher.EXTRA_REMINDER_ID, id)
     }
 
     return PendingIntent.getBroadcast(

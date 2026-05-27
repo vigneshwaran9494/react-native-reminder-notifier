@@ -27,9 +27,10 @@ await scheduleReminder({
   id: 'wake-up-call',
   title: 'Wake up call',
   description: 'Time to check your reminder.',
-  date: Date.now() + 60_000,
+  date: Date.now(),
   soundName: null,
   loopSound: true,
+  snoozeTime: 10,
 });
 
 await showReminderNow('Wake up call', 'This is a native full-screen alert.');
